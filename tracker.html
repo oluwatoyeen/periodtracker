@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Period Tracker — Beauty&Bodywellness</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+</head>
+<body>
+<section id="pinky-welcome">
+  <div class="welcome-container">
+    <div class="welcome-text">
+      <h1>Welcome to BEAUTY&BODYWELLNESS PERIOD TRACKER 💖🌸✨</h1>
+      <p>Your bestie for tracking your cycles, feeling confident and empowered every day 💕🌷</p>
+    </div>
+    <div class="welcome-image">
+      <img src="./images/Screenshot_6-10-2025_132438_www.freepik.com.jpeg" alt="Pinky Period Tracker" />
+    </div>
+  </div>
+</section>
+
+
+  
+  <div class="wrapper">
+    <header>
+      <h1>🌸🌸🌸🌸🌸🌸🌸🌸</h1>
+      <p class="subtitle">Enter your last period and cycle settings, then press <strong>Calculate</strong>.</p>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel form-panel">
+        <form id="trackerForm" autocomplete="off" novalidate>
+          <label for="lastPeriod">Last Period Start Date</label>
+          <input id="lastPeriod" name="lastPeriod" type="date" required>
+
+          <label for="cycleLength">Cycle Length (days)</label>
+          <input id="cycleLength" name="cycleLength" type="number" min="18" max="60" value="28" required>
+
+          <label for="periodLength">Period Length (days)</label>
+          <input id="periodLength" name="periodLength" type="number" min="1" max="14" value="5" required>
+
+          <div class="form-actions">
+            <button type="submit" id="calculateBtn">Calculate</button>
+            <button type="button" id="goToday">Go to Today</button>
+          </div>
+        </form>
+
+        <div class="insights" id="insights" aria-live="polite">
+          <h2>Your Cycle Predictions</h2>
+          <p id="nextPeriod">Next Period: —</p>
+          <p id="fertileWindow">Fertile Window (approx): —</p>
+          <p id="peakWindow">Most Fertile (peak): —</p>
+          <p id="pmsWindow">PMS (approx): —</p>
+        </div>
+
+        <div class="explain">
+          <h3>How this predicts</h3>
+          <p>Ovulation is estimated ~14 days before the next period. Fertile window covers ~4 days before ovulation + 1 day after. PMS covers ~5 days before next period. The app repeats these predictions each cycle to highlight days in the calendars.</p>
+        </div>
+      </section>
+
+      <section class="panel calendar-panel">
+        <div class="calendars-header">
+          <h2 id="monthLabelA"></h2>
+          <h2 id="monthLabelB"></h2>
+        </div>
+
+        <div class="calendars">
+          <div class="single-calendar">
+            <div class="weekday-row">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="calendar-grid" id="calendarA"></div>
+          </div>
+
+          <div class="single-calendar">
+            <div class="weekday-row">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="calendar-grid" id="calendarB"></div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div><span class="dot period-heavy"></span> Period — Heavy</div>
+          <div><span class="dot period-medium"></span> Period — Medium</div>
+          <div><span class="dot period-light"></span> Period — Light</div>
+          <div><span class="dot fertile"></span> Fertile</div>
+          <div><span class="dot peak"></span> Most fertile (Peak / Ovulation window)</div>
+          <div><span class="dot pms-intense"></span> PMS — Intense</div>
+          <div><span class="dot pms-moderate"></span> PMS — Moderate</div>
+          <div><span class="dot pms-mild"></span> PMS — Mild</div>
+          <div><span class="dot lowfert"></span> Low fertility (luteal)</div>
+        </div>
+
+        <div class="legend-explain">
+          <h4>Shade-by-shade explanation</h4>
+          <ul>
+            <li><strong>Period Heavy</strong> — days 1–2 (or up to 2 days) of your bleed.</li>
+            <li><strong>Period Medium</strong> — next 1–2 days if your period is longer.</li>
+            <li><strong>Period Light</strong> — remaining period days (if any).</li>
+            <li><strong>Fertile</strong> — days leading up to and just after ovulation (sperm can survive several days).</li>
+            <li><strong>Most fertile (Peak)</strong> — ovulation ±1 day (3-day peak window used here).</li>
+            <li><strong>PMS Intense/Moderate/Mild</strong> — last ~5 days before next period, split to show intensity (closest days are more intense).</li>
+            <li><strong>Low fertility</strong> — luteal days after fertile window until PMS starts.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="products-section">
+      <h2>💖 Smart Recommendations For You</h2>
+      <p class="section-subtitle">
+        Based on your cycle stage, here’s what we recommend from 
+        <strong>Beauty&Bodywellness</strong>:
+      </p>
+
+      <div class="product-grid">
+        <!-- During Period -->
+        <div class="product-card">
+          <h3>🩸 During Period</h3>
+          <ul>
+            <img src="./images/3BE0E5D3-5D13-4405-8B08-F0509041CB30.png" alt="">
+            <li>Coochie Wash (for freshness)</li>
+            <li>Coochie Oil (drop on pad before use)</li>
+          </ul>
+          <button class="buy-btn">Shop Period Care</button>
+        </div>
+
+        <!-- After Period -->
+        <div class="product-card">
+          <h3>🌸 After Period</h3>
+          <ul>
+            <li>
+              <img src="./images/6CD6F7BF-E7B1-4201-B8DD-E23B57274757.png" alt="">Boric Acid Suppositories</li>
+            <li>Probiotics for Balance</li>
+          </ul>
+          <button class="buy-btn">Shop Recovery Essentials</button>
+        </div>
+
+        <!-- Everyday Wellness -->
+        <div class="product-card">
+          <h3>✨ Everyday Wellness</h3>
+          <ul>
+            <img src="./images/93B0E677-5909-4C9D-8BBD-7B479A369376.png" alt="">
+            <li>Toilet Seat Spray</li>
+            <li>Cranberry Gummies</li>
+          </ul>
+          <button class="buy-btn">Shop Wellness</button>
+        </div>
+      </div>
+
+      <p class="cta-text">
+        💎 Stay confident all month. 
+        <a href="https://yourshoplink.com" target="_blank">Shop Now</a> 
+        & enjoy exclusive discounts!
+      </p>
+    </section>
+
+
+    <section class="wellness-check">
+  <h2>🌸 How are you feeling today?</h2>
+  <p>Select all that apply and we'll recommend what you might need:</p>
+
+  <form id="symptomForm">
+    <div class="symptom-list">
+      <label><input type="checkbox" name="symptom" value="tired"> 😴 Tired / Low Energy</label>
+      <label><input type="checkbox" name="symptom" value="cramps"> 😣 Cramps / Discomfort</label>
+      <label><input type="checkbox" name="symptom" value="itching"> 😖 Feeling itching down there</label>
+      <label><input type="checkbox" name="symptom" value="bloating"> 😖 Bloating / Swollen</label>
+      <label><input type="checkbox" name="symptom" value="dryness"> 💧 Dryness / Sensitivity</label>
+    </div>
+
+    <button type="submit" class="check-btn">Get Recommendations</button>
+  </form>
+
+  <div class="symptom-suggestions" id="symptomSuggestions">
+    <!-- JS will inject product cards here -->
+  </div>
+</section>
+
+<section class="spin-section">
+  <h2>🎡 Feeling adventurous? Spin the Wheel!</h2>
+  <div class="wheel-container">
+    <div class="pointer">&#9650;</div>
+    <canvas id="wheel" width="400" height="400"></canvas>
+  </div>
+  <button id="spinBtn">Spin Now</button>
+
+  <div id="prize-popup" class="popup">
+    <img id="prize-image" src="" alt="Product" />
+    <p id="prize-text"></p>
+    <button id="closePopup">Close</button>
+  </div>
+</section>
+
+<!-- Confetti canvas -->
+<canvas id="confettiCanvas"></canvas>
+
+<!-- 🌸 Coochie Care Daily Quiz (Section) -->
+<section id="ccq-quiz-section" aria-labelledby="ccq-title">
+  <div class="ccq-wrapper">
+    <header class="ccq-header">
+      <h2 id="ccq-title">💖 Coochie Care Daily Quiz</h2>
+      <p class="ccq-sub">Answer 10 questions — get coins for correct answers. Be wise, glow long. ✨</p>
+    </header>
+
+    <main class="ccq-card" role="application" aria-live="polite">
+      <div class="ccq-top">
+        <div class="ccq-stats">
+          <div id="ccq-streak">🔥 Streak: <span id="ccq-streak-val">0</span> days</div>
+          <div id="ccq-coins">💎 Coins: <span id="ccq-coins-val">0.0</span></div>
+        </div>
+
+        <div class="ccq-progress">
+          <div class="ccq-progress-label">Progress to rewards</div>
+          <div class="ccq-progress-bar" aria-hidden="true">
+            <div id="ccq-progress-fill"></div>
+          </div>
+          <div class="ccq-tiers">
+            <span>100 → Discount</span>
+            <span>500 → Free delivery</span>
+            <span>1000 → Free product</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="ccq-start-screen" class="ccq-start">
+        <button id="ccq-start-btn" class="ccq-btn">Start Today’s Quiz</button>
+        <p class="ccq-note">One quiz per day. Answer well — be rewarded.</p>
+      </div>
+
+      <div id="ccq-quiz-screen" class="ccq-quiz hidden">
+        <div class="ccq-question-area">
+          <div id="ccq-counter" class="ccq-counter">Question <span id="ccq-current">1</span> / 10</div>
+          <h3 id="ccq-question" class="ccq-question"></h3>
+        </div>
+
+        <div id="ccq-options" class="ccq-options" role="list"></div>
+
+        <div class="ccq-controls">
+          <div id="ccq-msg" class="ccq-msg" aria-live="assertive"></div>
+          <div id="ccq-next-wrap" style="display:none">
+            <button id="ccq-next" class="ccq-btn ccq-btn-outline">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ccq-result-screen" class="ccq-result hidden">
+        <h3 id="ccq-result-title"></h3>
+        <p id="ccq-result-text"></p>
+
+        <div id="ccq-review" class="ccq-review"></div>
+
+        <div class="ccq-result-actions">
+          <button id="ccq-close" class="ccq-btn">Done</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- confetti canvas (covers the section) -->
+  <canvas id="ccq-confetti-canvas" class="ccq-confetti"></canvas>
+</section>
+
+<!-- QUIZ SECTION ALREADY ABOVE -->
+
+<!-- Yeast Infection -->
+<section class="wellness yeast">
+  <h2>🍞 Yeast Infection</h2>
+  <p>Recurring yeast infections happen when <b>Candida</b> overgrows. Triggers include antibiotics, tight clothing, poor vaginal pH, and high sugar diets.</p>
+  <p><b>Solution:</b> Stick to breathable cotton underwear, reduce sugar, and balance with probiotics.</p>
+  <a href="https://wa.me/2348146375308" class="cta">✨ Shop Our Yeast Relief Kit ✨</a>
+</section>
+
+<!-- BV -->
+<section class="wellness bv">
+  <h2>🌸 Bacterial Vaginosis (BV)</h2>
+  <p>BV causes fishy odor, discharge, and imbalance in vaginal flora. Often caused by overwashing, unprotected sex, or scented products.</p>
+  <p><b>Solution:</b> Gentle washes only, restore pH with boric acid suppositories, and avoid perfumed soaps.</p>
+  <a href="https://wa.me/2348146375308" class="cta">💖 Balance Your Flora with Us 💖</a>
+</section>
+
+<!-- UTI -->
+<section class="wellness uti">
+  <h2>🚽 Urinary Tract Infections (UTIs)</h2>
+  <p>UTIs cause burning pee and frequent urge. Triggers: dehydration, poor hygiene, or holding urine too long.</p>
+  <p><b>Solution:</b> Drink cranberry-infused water, wipe front-to-back, and pee after intimacy.</p>
+  <a href="https://wa.me/2348146375308" class="cta">🌿 Try Our Cranberry Gummies 🌿</a>
+</section>
+
+<!-- Menstrual Health -->
+<section class="wellness period">
+  <h2>🩸 Menstrual Health</h2>
+  <p>Cycle irregularities can be due to stress, diet, or hormonal imbalance. Tracking helps spot patterns & prevent surprises.</p>
+  <p><b>Solution:</b> Use herbal teas, track your flow, and rest during your cycle.</p>
+  <a href="https://wa.me/2348146375308" class="cta">📅 Shop Cycle Support Essentials 📅</a>
+</section>
+
+<!-- Vaginal pH -->
+<section class="wellness ph">
+  <h2>⚖️ Vaginal pH & Odor</h2>
+  <p>Healthy pH is <b>3.8–4.5</b>. Scented washes, stress, or diet can throw it off.</p>
+  <p><b>Solution:</b> Stick to pH-balanced washes and natural products.</p>
+  <a href="https://wa.me/2348146375308" class="cta">🌸 Shop Our Coochie Wash 🌸</a>
+</section>
+
+<!-- Myths -->
+<section class="wellness myths">
+  <h2>🚫 Intimate Care Myths</h2>
+  <p>❌ Douching is NOT healthy.  
+     ❌ Tight clothes don’t “shape” you.  
+     ❌ Soap is not for inside!</p>
+  <p><b>Truth:</b> The vagina cleans itself. Just support it with gentle care.</p>
+  <a href="https://wa.me/2348146375308" class="cta">✨ Get Real Care Solutions ✨</a>
+</section>
+
+<!-- Probiotics -->
+<section class="wellness probiotics">
+  <h2>🦠 Probiotics for Feminine Health</h2>
+  <p>Good bacteria = happy vagina. They fight infections, balance pH, and support immunity.</p>
+  <p><b>Solution:</b> Add probiotics via supplements, yogurt, or gummies.</p>
+  <a href="https://wa.me/2348146375308" class="cta">🌿 Shop Our Probiotic Gummies 🌿</a>
+</section>
+
+<!-- Safe Products -->
+<section class="wellness safe">
+  <h2>💎 Safe Feminine Products</h2>
+  <p>Your kitty deserves luxury. No harsh soaps, no perfumes, no toxic wipes.</p>
+  <p><b>Solution:</b> Switch to our <b>gentle, luxury feminine care line</b>.</p>
+  <a href="https://wa.me/2348146375308" class="cta">💖 Explore Our Shop 💖</a>
+</section>
+
+
+<!-- 🌸 Secret Pink Diary Section (Fairytale lock + strength + emoji stickers) -->
+<section id="secret-diary-section" aria-labelledby="diary-title">
+  <div class="diary-shell">
+    <header class="diary-header">
+      <div class="diary-title-wrap">
+        <div class="lock-wrap" id="diary-lock-wrap" aria-hidden="true">
+          <div class="glitter"></div>
+          <div class="lock-icon">🔒</div>
+        </div>
+        <h2 id="diary-title">Secret Pink Diary ✨</h2>
+      </div>
+      <p class="diary-sub">A private place to log vibes, flow, and feelings — encrypted on your device. Password-protected & fairy-tale pretty.</p>
+    </header>
+
+    <div id="diary-controls" class="diary-controls">
+      <!-- CREATE -->
+      <div id="diary-create" class="diary-box">
+        <h3>Create your diary password</h3>
+        <input id="diary-new-pass" type="password" placeholder="Enter a strong password" />
+        <input id="diary-new-pass-confirm" type="password" placeholder="Confirm password" />
+        <div class="pw-strength">
+          <div id="diary-strength-bar" class="strength-bar"><div id="diary-strength-fill"></div></div>
+          <div id="diary-strength-text" class="strength-text">Strength: —</div>
+        </div>
+        <div class="small-note">Tip: We do NOT store this password. If you lose it, the diary is lost.</div>
+        <button id="diary-create-btn" class="diary-btn">Create Diary</button>
+      </div>
+
+      <!-- UNLOCK -->
+      <div id="diary-unlock" class="diary-box hidden">
+        <h3>Unlock your diary</h3>
+        <input id="diary-pass" type="password" placeholder="Enter your password" />
+        <div class="unlock-actions">
+          <button id="diary-unlock-btn" class="diary-btn">Unlock</button>
+          <button id="diary-reset-btn" class="diary-btn ghost">Reset/Delete Diary</button>
+        </div>
+      </div>
+
+      <!-- MAIN (after unlock) -->
+      <div id="diary-main" class="diary-box hidden">
+        <div class="diary-actions-row">
+          <button id="diary-lock-btn" class="diary-btn ghost">Lock</button>
+          <button id="diary-change-pass" class="diary-btn">Change Password</button>
+          <button id="diary-export" class="diary-btn">Export Backup</button>
+          <label class="diary-btn file-label">Import Backup
+            <input id="diary-import" type="file" accept=".json" style="display:none" />
+          </label>
+        </div>
+
+        <div class="entry-form">
+          <div class="entry-top-row">
+            <select id="diary-mood" aria-label="Mood">
+              <option value="✨">✨ Feeling Cute</option>
+              <option value="😌">😌 Calmer</option>
+              <option value="😩">😩 Crampy</option>
+              <option value="😴">😴 Tired</option>
+              <option value="😍">😍 Loving Life</option>
+            </select>
+
+            <div class="emoji-picker-wrap">
+              <button id="diary-emoji-toggle" class="diary-btn cc-emoji-toggle">Stickers ✨</button>
+              <div id="diary-emoji-picker" class="emoji-picker hidden" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <textarea id="diary-text" rows="4" placeholder="Write a line — how are you feeling? (private)"></textarea>
+          <div class="entry-actions">
+            <button id="diary-save" class="diary-btn">Save Entry</button>
+            <button id="diary-clear-entry" class="diary-btn ghost">Clear</button>
+          </div>
+        </div>
+
+        <div class="diary-list-wrap">
+          <h4>Your entries</h4>
+          <div id="diary-list" class="diary-list" aria-live="polite"></div>
+        </div>
+
+        <!-- Change password -->
+        <div id="diary-change-area" class="diary-change hidden">
+          <h4>Change Password</h4>
+          <input id="diary-old-pass" type="password" placeholder="Current password" />
+          <input id="diary-new-pass2" type="password" placeholder="New password" />
+          <input id="diary-new-pass2-confirm" type="password" placeholder="Confirm new password" />
+          <div class="pw-strength small">
+            <div id="diary-strength-bar2" class="strength-bar"><div id="diary-strength-fill2"></div></div>
+            <div id="diary-strength-text2" class="strength-text">Strength: —</div>
+          </div>
+          <div class="entry-actions">
+            <button id="diary-change-save" class="diary-btn">Change</button>
+            <button id="diary-change-cancel" class="diary-btn ghost">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="diary-msg" class="diary-msg" aria-live="assertive"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- helpdesk -->
+ <section id="pinky-chatbox">
+  <h2>PINKY CHATBOX 💖</h2>
+  
+  <!-- Chat window -->
+  <div class="chat-window" id="chat-window"></div>
+  
+  <!-- Chat input -->
+  <div class="chat-input">
+    <input type="text" id="chat-input" placeholder="Say Hi to start chatting ✨">
+    <button id="chat-send">Send</button>
+  </div>
+</section>
+
+
+<!-- Community Wall — Beauty&Bodywellness -->
+<section id="community-wall-section" class="community-section">
+  <div class="community-shell">
+    <header class="community-header">
+      <div class="title-wrap">
+        <div class="sparkle">✨</div>
+        <h2>Community Wall — Pinkie Confessions</h2>
+      </div>
+      <p class="subtitle">Share your thoughts anonymously. Be kind, stay safe. 💖</p>
+    </header>
+
+    <div class="composer">
+      <div class="compose-top">
+        <select id="cw-mood" class="cw-mood">
+          <option value="😌">😌 Calm</option>
+          <option value="😩">😩 Crampy</option>
+          <option value="😍">😍 Loving Life</option>
+          <option value="😢">😢 Upset</option>
+          <option value="✨">✨ Vibing</option>
+        </select>
+        <button id="cw-nickname-refresh" class="tiny ghost">New nickname</button>
+        <div id="cw-nickname" class="nickname">Softie#000</div>
+      </div>
+
+      <textarea id="cw-text" placeholder="Write your post... (be kind, no personal details)" maxlength="800"></textarea>
+
+      <div class="compose-actions">
+        <div class="left-hint">You are posting as <strong id="cw-nick-display">Softie#000</strong> • Anonymous</div>
+        <div class="right-actions">
+          <button id="cw-post-btn" class="btn primary">Post</button>
+          <button id="cw-clear-btn" class="btn ghost">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="feed-controls">
+      <input id="cw-search" placeholder="Search posts..." />
+      <div class="feed-stats">
+        <span id="cw-count">0 posts</span>
+        <button id="cw-my-posts" class="tiny">My posts</button>
+        <button id="cw-all-posts" class="tiny ghost hidden">All posts</button>
+      </div>
+    </div>
+
+    <div id="cw-feed" class="cw-feed" aria-live="polite">
+      <!-- posts injected here -->
+    </div>
+
+    <div class="community-cta">
+      <p>Need product help? <strong>We got you, sis.</strong></p>
+      <a id="cw-shop-btn" class="cta" href="https://wa.me/2348146375308?text=Hi%20Beauty%26Bodywellness!%20I%20need%20help%20with%20a%20product%20recommendation." target="_blank">💖 Chat on WhatsApp</a>
+    </div>
+
+    <div class="small-note">By posting you agree to our community rules: be kind, no medical diagnosis, no hate speech. Admin can remove posts.</div>
+  </div>
+</section>
+
+
+<section class="hormonal-section">
+  <div class="hormonal-container">
+    <h2 class="sparkle-title">🌸 Hormonal Imbalance & Why You’re Always Feeling Off</h2>
+    <p class="intro">
+      Sis, your hormones control everything. Mood, skin, period, weight, even how confident you feel.  
+      When they’re out of balance, your body whispers it through acne, mood swings, fatigue, or painful periods.  
+      But here’s the truth: <strong>you can’t glow or heal fully if your hormones are crying for help.</strong>
+    </p>
+
+    <div class="imbalance-content">
+      <div class="imbalance-card">
+        <h3>💔 Why It Keeps Happening</h3>
+        <ul>
+          <li>Skipping meals or poor diet that confuses your body’s rhythm.</li>
+          <li>Stress and lack of sleep that drain your feminine energy.</li>
+          <li>Using the wrong products filled with hormone-disrupting chemicals.</li>
+          <li>Birth control and antibiotics that throw your hormones off balance.</li>
+        </ul>
+      </div>
+
+      <div class="imbalance-card">
+        <h3>😩 Signs Your Hormones Are Not Happy</h3>
+        <ul>
+          <li>Acne or dull skin no matter what you use.</li>
+          <li>Painful, irregular periods or spotting.</li>
+          <li>Sudden weight gain, bloating, or fatigue.</li>
+          <li>Low sex drive or emotional mood swings.</li>
+        </ul>
+      </div>
+
+      <div class="imbalance-card">
+        <h3>💖 The Real Fix — Heal From The Inside</h3>
+        <p>
+          Forget temporary teas and pills, Queen. You need a deep hormonal reset.  
+          Our <strong>Hormone Balance Herbal Set</strong> is curated to flush out toxins, reset your cycle, and boost natural estrogen levels so your glow, mood, and confidence come back effortlessly.
+        </p>
+      </div>
+    </div>
+
+    <div class="cta-container">
+      <p class="cta-text">
+        Your glow-up starts inside. Balance your hormones and watch your body love you back 💅🏽  
+      </p>
+      <a 
+        href="https://wa.me/2348146375308?text=Hey%20Beauty%26BodyWellness!%20I%20just%20read%20about%20hormonal%20imbalance%20and%20I%20want%20to%20get%20the%20Hormone%20Balance%20Set%20🌸"
+        class="cta-button"
+        target="_blank"
+      >
+        💬 Chat To Order Your Hormone Balance Set
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- about -->
+ <!-- About — Beauty&BodyWellness -->
+<section id="about-bbw" class="bbw-about">
+  <div class="bbw-sparkles" aria-hidden="true"></div>
+
+  <div class="bbw-inner">
+    <div class="bbw-left">
+      <div class="bbw-badge" aria-hidden="true">
+        <div class="bbw-logo">🌸</div>
+      </div>
+
+      <h2 class="bbw-title">More Than Care. A Movement of Confidence & Glow</h2>
+
+      <p class="bbw-lead">
+        At <strong>Beauty&BodyWellness</strong> we believe every woman deserves to feel soft, confident and in tune with her body.
+        Our products blend gentle science with little luxuries crafted to soothe, support and spark your inner glow.
+      </p>
+
+      <div class="bbw-values">
+        <div class="val-card">
+          <div class="val-ico">🌷</div>
+          <div class="val-title">Pure Ingredients</div>
+          <div class="val-desc">Gentle, effective formulas that truly care for intimate skin.</div>
+        </div>
+
+        <div class="val-card">
+          <div class="val-ico">💖</div>
+          <div class="val-title">Crafted with Love</div>
+          <div class="val-desc">Designed by women, for women. We get you, sis.</div>
+        </div>
+
+        <div class="val-card">
+          <div class="val-ico">✨</div>
+          <div class="val-title">Confidence Everyday</div>
+          <div class="val-desc">Daily self-care that feels luxurious inside and out.</div>
+        </div>
+      </div>
+
+      <div class="bbw-cta">
+        <p class="bbw-cta-text">Ready to feel the glow? Our bestsellers are curated to reset, soothe and restore.</p>
+        <a class="bbw-cta-btn" 
+           href="https://wa.me/2348146375308?text=Hi%20Beauty%26BodyWellness%20team!%20I%E2%80%99m%20ready%20to%20glow%20✨%20Please%20help%20me%20pick%20the%20best%20products%20for%20me."
+           target="_blank" rel="noopener noreferrer">
+          💬 Chat With Our Wellness Team
+        </a>
+      </div>
+    </div>
+
+    <div class="bbw-right" aria-hidden="true">
+      <!-- Placeholder for product image or brand collage -->
+      <div class="bbw-hero">
+        <div class="bbw-hero-inner">
+          <img src="assets/hero-products.png" alt="Beauty&BodyWellness products" onerror="this.style.opacity=.2" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- manifestation -->
+ <!-- Manifestation Jar (3D glass look) -->
+<section id="manifestation-jar" class="manifestation-section">
+  <div class="container-inner">
+    <h2 class="mj-title">🫙 Manifestation Jar</h2>
+    <p class="mj-sub">Write a small wish or goal — add it to your jar. Your wishes stay private and sparkle inside ✨</p>
+
+    <div class="jar-area">
+      <div id="sparkles" class="sparkles-layer" aria-hidden="true"></div>
+
+      <div class="jar-scene">
+        <div id="jar" class="jar" aria-hidden="true">
+          <div class="jar-reflection top"></div>
+          <div class="jar-reflection bottom"></div>
+
+          <!-- notes/bubbles visually inside jar (no text shown here) -->
+          <div id="bubbles" class="bubbles-layer" aria-hidden="true"></div>
+
+          <!-- subtle inner gradient "liquid" for depth -->
+          <div class="jar-liquid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mj-controls">
+      <textarea id="mj-input" placeholder="Type a short wish or goal (max 120 chars)" maxlength="120" rows="2" aria-label="Manifestation input"></textarea>
+
+      <div class="mj-buttons">
+        <button id="mj-add" class="btn primary">Add to Jar ✨</button>
+        <button id="mj-view" class="btn outline">View Manifestations</button>
+        <button id="mj-clear" class="btn ghost">Clear Jar</button>
+      </div>
+
+      <div class="mj-hint">Your notes are saved only in this browser (private to you).</div>
+    </div>
+  </div>
+
+  <!-- modal for viewing saved manifestations -->
+  <div id="mj-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mj-modal-title">
+    <div class="modal-panel">
+      <h3 id="mj-modal-title">Your Manifestations</h3>
+      <div id="mj-modal-list" class="modal-list" aria-live="polite"></div>
+
+      <div class="modal-actions">
+        <button id="mj-close" class="btn primary">Close Jar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- soft chime sound (public domain) -->
+  <audio id="mj-chime" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_4f3a3c2a01.mp3?filename=magical-chime-6047.mp3" preload="auto"></audio>
+</section>
+
+
+<!-- intercourse-->
+ <!-- Sexual Activity Tracker — feminine, private -->
+<section id="sexual-activity" class="sex-section">
+  <div class="sex-inner">
+    <h2>💗 Intimacy Log</h2>
+    <p class="sex-sub">Log sex, protection, and orgasms — private to your device. We’ll gently warn if timing + unprotected sex could mean pregnancy.</p>
+
+    <!-- Optional: tries to use global tracker inputs if present -->
+    <div id="sex-tracker-link" class="tracker-link">
+      <small>Tip: Link your period tracker (optional) so the app can check late-period risk automatically.</small>
+      <div class="mini-tracker">
+        <label>Last period start
+          <input type="date" id="sex-lastPeriod" aria-label="Last period start date (for risk check)">
+        </label>
+        <label>Cycle length (days)
+          <input type="number" id="sex-cycleLength" min="18" max="60" value="28" aria-label="Cycle length in days">
+        </label>
+        <button id="sex-save-settings" class="small-btn">Save settings</button>
+      </div>
+    </div>
+
+    <div class="sex-form">
+      <label class="row">
+        <span>Log date</span>
+        <input type="date" id="sex-date" aria-label="Sex date">
+      </label>
+
+      <label class="row toggle-row">
+        <span>Had sex?</span>
+        <select id="sex-had" aria-label="Had sex today?">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </label>
+
+      <label class="row toggle-row">
+        <span>Used protection?</span>
+        <select id="sex-protect" aria-label="Protection used">
+          <option value="no">No — unprotected</option>
+          <option value="yes">Yes — protected</option>
+        </select>
+      </label>
+
+      <label class="row counter-row">
+        <span>Orgasm count</span>
+        <div class="counter">
+          <button id="org-dec" class="mini">−</button>
+          <div id="org-count" class="count">1</div>
+          <button id="org-inc" class="mini">+</button>
+        </div>
+      </label>
+
+      <div class="row actions">
+        <button id="sex-save" class="btn primary">Save Log</button>
+        <button id="sex-view" class="btn outline">View Logs</button>
+      </div>
+
+      <div id="sex-result" class="sex-result" aria-live="polite"></div>
+    </div>
+
+    <!-- modal / panel for logs -->
+    <div id="sex-modal" class="sex-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sex-modal-title">
+      <div class="sex-modal-panel">
+        <h3 id="sex-modal-title">Your Intimacy Logs (Private)</h3>
+        <div id="sex-modal-list" class="sex-modal-list"></div>
+        <div class="sex-modal-actions">
+          <button id="sex-close" class="btn primary">Close</button>
+          <button id="sex-clear" class="btn ghost">Clear All Logs</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- cookie -->
+ <div class="cookie-game">
+  <h2>Break the Cookie 🍪</h2>
+  <div class="cookie" id="cookie">
+    <img src="cookie.png" alt="cookie" id="cookieImg">
+  </div>
+  <p id="rewardMsg"></p>
+</div>
+
+
+ <footer id="pinky-footer">
+  <div class="footer-container">
+    
+    <!-- Brand + Tagline -->
+    <div class="footer-brand">
+      <p>Your girly bestie for feminine wellness 💖🌸✨</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h4>Quick Links 💕</h4>
+      <ul>
+        <li><a href="#">Home 🏠</a></li>
+        <li><a href="#">About 🌸</a></li>
+        <li><a href="#">Products 💖</a></li>
+        <li><a href="#">Pinky Chatbox 💌</a></li>
+        <li><a href="#">FAQs ❓</a></li>
+        <li><a href="#">Contact 📞</a></li>
+      </ul>
+    </div>
+
+    <!-- Social + Contact -->
+    <div class="footer-social">
+      <h4>Connect with us ✨</h4>
+      <div class="social-icons">
+        <a href="https://beauty_bodywellnes.com" target="_blank">📸 Instagram</a>
+        <a href="https://.com" target="_blank">🎵 TikTok</a>
+        <a href="https://wa.me/08146375308" target="_blank">💌 WhatsApp</a>
+      </div>
+      
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 B&B Period Tracker. All rights reserved 💕✨</p>
+  </div>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
